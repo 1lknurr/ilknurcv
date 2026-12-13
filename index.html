@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>İlknur Okuducu | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --cream: #F8F1E9;
+    --nude: #E9D9CB;
+    --brown: #795B4B;
+    --dark: #49372F;
+    --pink: #E8C5C5;
+    --light-pink: #F5E5E3;
+    --white: #FFFCF9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVIGATION */
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--nude);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--brown);
+}
+
+.nav-text {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--brown);
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 45px;
+    position: relative;
+}
+
+.hero::before {
+    content: "୨୧";
+    position: absolute;
+    top: 35px;
+    left: 12%;
+    color: var(--pink);
+    font-size: 35px;
+}
+
+.hero::after {
+    content: "✿";
+    position: absolute;
+    right: 13%;
+    top: 70px;
+    color: #C69C91;
+    font-size: 30px;
+}
+
+.subtitle {
+    color: #B38B82;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 68px);
+    margin: 18px 0;
+    color: var(--dark);
+}
+
+.hero p {
+    color: var(--brown);
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* PROFILE PHOTO */
+
+.photo-frame {
+    width: 170px;
+    height: 200px;
+    background: var(--nude);
+    border: 7px solid var(--white);
+    outline: 1px solid var(--nude);
+    margin: 30px auto 20px;
+    border-radius: 90px 90px 18px 18px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brown);
+    font-size: 12px;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ribbon {
+    color: #CB9699;
+    font-size: 34px;
+}
+
+/* SECTION TITLE */
+
+.section-heading {
+    text-align: center;
+    margin: 15px 0 30px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--brown);
+    font-size: 28px;
+}
+
+.section-heading span {
+    color: #C18F91;
+}
+
+/* CARDS */
+
+.sections {
+    max-width: 850px;
+    margin: 20px auto 80px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.section-card {
+    background: var(--white);
+    border: 1px solid var(--nude);
+    border-radius: 18px;
+    padding: 28px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.section-card:hover {
+    background: var(--light-pink);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(121,91,75,0.08);
+}
+
+.card-icon {
+    font-size: 25px;
+    color: #C18F91;
+    margin-bottom: 10px;
+}
+
+.section-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: var(--brown);
+    margin-bottom: 7px;
+}
+
+.section-card p {
+    font-size: 11px;
+    color: #A78376;
+}
+
+.section-card::after {
+    content: "୨୧";
+    position: absolute;
+    right: 12px;
+    bottom: 7px;
+    font-size: 15px;
+    color: var(--pink);
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(55,40,33,0.55);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-box {
+    background: var(--white);
+    width: 100%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 22px;
+    padding: 40px 35px;
+    position: relative;
+    border: 2px solid var(--nude);
+    animation: openWindow 0.3s ease;
+}
+
+@keyframes openWindow {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    background: none;
+    border: none;
+    color: var(--brown);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.modal-box h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--brown);
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.modal-box .decoration {
+    color: #CB9699;
+    margin-bottom: 15px;
+}
+
+.modal-box p {
+    color: var(--dark);
+    line-height: 2;
+    font-size: 14px;
+    white-space: pre-line;
+}
+
+.modal-box .bottom-ribbon {
+    text-align: center;
+    font-size: 25px;
+    color: var(--pink);
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--nude);
+    padding: 30px 15px;
+    text-align: center;
+    color: #A78376;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 550px) {
+
+    header {
+        padding: 20px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-text {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .hero {
+        padding-top: 55px;
+    }
+
+    .hero::before {
+        left: 5%;
+    }
+
+    .hero::after {
+        right: 5%;
+    }
+
+    .sections {
+        gap: 12px;
+        padding: 0 15px;
+    }
+
+    .section-card {
+        padding: 23px 8px;
+    }
+
+    .section-card h3 {
+        font-size: 18px;
+    }
+
+    .modal-box {
+        padding: 35px 23px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">İlknur Okuducu ♡</div>
+    <div class="nav-text">MY PERSONAL PORTFOLIO</div>
+</header>
+
+
+<!-- ANA SAYFA -->
+
+<section class="hero">
+
+    <div class="subtitle">✿ WELCOME TO MY WORLD ✿</div>
+
+    <h1>Merhaba, ben İlknur!</h1>
+
+    <p>
+        BURAYA KISA BİR TANITIM CÜMLESİ GELECEK.
+    </p>
+
+    <div class="photo-frame">
+
+        <!-- FOTOĞRAFINI BURAYA EKLE -->
+        <!-- ÖRNEK: <img src="profil.jpg" alt="İlknur"> -->
+
+        <span>YOUR PHOTO ♡</span>
+
+    </div>
+
+    <div class="ribbon">୨୧</div>
+
+</section>
+
+
+<!-- BÖLÜMLER -->
+
+<div class="section-heading">
+    <h2>Get to know me <span>♡</span></h2>
+    <p style="font-size:11px;color:#A78376;margin-top:8px;">
+        Explore my little world
+    </p>
+</div>
+
+
+<section class="sections">
+
+    <div class="section-card" onclick="openModal('about')">
+        <div class="card-icon">♡</div>
+        <h3>Hakkımda</h3>
+        <p>Biraz beni tanı</p>
+    </div>
+
+    <div class="section-card" onclick="openModal('education')">
+        <div class="card-icon">✿</div>
+        <h3>Eğitimim</h3>
+        <p>Eğitim yolculuğum</p>
+    </div>
+
+    <div class="section-card" onclick="openModal('skills')">
+        <div class="card-icon">୨୧</div>
+        <h3>Yeteneklerim</h3>
+        <p>Becerilerim ve güçlü yönlerim</p>
+    </div>
+
+    <div class="section-card" onclick="openModal('experience')">
+        <div class="card-icon">♡</div>
+        <h3>Deneyimlerim</h3>
+        <p>Projelerim ve çalışmalarım</p>
+    </div>
+
+    <div class="section-card" onclick="openModal('interests')">
+        <div class="card-icon">✿</div>
+        <h3>İlgi Alanlarım</h3>
+        <p>Beni ben yapan şeyler</p>
+    </div>
+
+    <div class="section-card" onclick="openModal('contact')">
+        <div class="card-icon">୨୧</div>
+        <h3>İletişim</h3>
+        <p>Benimle iletişime geç</p>
+    </div>
+
+</section>
+
+
+<!-- AÇILIR PENCERELER -->
+
+<div class="modal" id="modal" onclick="outsideClose(event)">
+
+    <div class="modal-box">
+
+        <button class="close-btn" onclick="closeModal()">×</button>
+
+        <div class="decoration">✿ ୨୧ ✿</div>
+
+        <h2 id="modal-title"></h2>
+
+        <p id="modal-text"></p>
+
+        <div class="bottom-ribbon">♡</div>
+
+    </div>
+
+</div>
+
+
+<footer>
+    MADE WITH LOVE · İLKNUR OKUDUCU · 2026 ♡
+</footer>
+
+
+<script>
+
+// =====================================
+// YAZILARINI DAHA SONRA BURAYA EKLEYECEKSİN
+// =====================================
+
+const contents = {
+
+    about: {
+        title: "Biraz Ben ♡",
+        text: "HAKKIMDA PARAGRAFI BURAYA GELECEK."
+    },
+
+    education: {
+        title: "Eğitim Yolculuğum ✿",
+        text: "EĞİTİM BİLGİLERİ BURAYA GELECEK."
+    },
+
+    skills: {
+        title: "Yeteneklerim ♡",
+        text: "YETENEKLER BURAYA GELECEK."
+    },
+
+    experience: {
+        title: "Deneyimlerim ✿",
+        text: "DENEYİMLER BURAYA GELECEK."
+    },
+
+    interests: {
+        title: "İlgi Alanlarım ♡",
+        text: "İLGİ ALANLARIM BURAYA GELECEK."
+    },
+
+    contact: {
+        title: "İletişim ✿",
+        text: "İLETİŞİM BİLGİLERİ BURAYA GELECEK."
+    }
+
+};
+
+
+// PENCERE AÇMA
+
+function openModal(section) {
+
+    document.getElementById("modal-title").innerText =
+        contents[section].title;
+
+    document.getElementById("modal-text").innerText =
+        contents[section].text;
+
+    document.getElementById("modal").classList.add("active");
+
+}
+
+
+// PENCERE KAPATMA
+
+function closeModal() {
+
+    document.getElementById("modal").classList.remove("active");
+
+}
+
+
+// DIŞARI TIKLAYINCA KAPATMA
+
+function outsideClose(event) {
+
+    if(event.target.id === "modal") {
+        closeModal();
+    }
+
+}
+
+
+// ESC TUŞU
+
+document.addEventListener("keydown", function(event) {
+
+    if(event.key === "Escape") {
+        closeModal();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
